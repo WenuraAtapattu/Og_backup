@@ -10,26 +10,19 @@ return [
     |--------------------------------------------------------------------------
     |
     | Here you may specify which of the database connections below you wish
+    | to use as your default connection for database operations. This is
     | the connection which will be utilized unless another connection
     | is explicitly specified when you execute a query / statement.
     |
     */
 
-    'default' => env('DB_CONNECTION', 'mysql'),
+    'default' => env('DB_CONNECTION', 'sqlite'),
 
     /*
     |--------------------------------------------------------------------------
     | Database Connections
     |--------------------------------------------------------------------------
     |
-    | Here are each of the database connections setup for your application.
-    | Of course, examples of configuring each database platform that is
-    | supported by Laravel is shown below to make development simple.
-    |
-    |
-    | All database work in Laravel is done through the PHP PDO facilities
-    | so make sure you have the driver for your particular database of
-    | choice installed on your machine before you begin development.
     | Below are all of the database connections defined for your application.
     | An example configuration is provided for each database system which
     | is supported by Laravel. You're free to add / remove connections.
@@ -38,30 +31,19 @@ return [
 
     'connections' => [
 
-       'mongodb' => [
-    'driver' => 'mongodb',
-    'dsn' => env('MONGODB_URI', 'mongodb+srv://'.env('DB_USERNAME', '').':'.env('DB_PASSWORD', '').'@'.env('DB_HOST', 'cluster0.qi715iy.mongodb.net').'/'.env('DB_DATABASE', 'forge').'?retryWrites=true&w=majority'),
-    'host' => env('DB_HOST', 'cluster0.qi715iy.mongodb.net'),
-    'port' => env('DB_PORT', 27017),
-    'database' => env('DB_DATABASE', 'forge'),
-    'username' => env('DB_USERNAME', ''),
-    'password' => env('DB_PASSWORD', ''),
-    'options' => [
-        'database' => 'admin',
-        'ssl' => true,
-        'replicaSet' => 'atlas-123abc-shard-0',
-        'retryWrites' => true,
-        'w' => 'majority'
-    ],
-],
-        ],
-
         'sqlite' => [
             'driver' => 'sqlite',
-            'url' => env('DATABASE_URL'),
+            'url' => env('DB_URL'),
             'database' => env('DB_DATABASE', database_path('database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
+            'busy_timeout' => null,
+            'journal_mode' => null,
+            'synchronous' => null,
+            'transaction_mode' => 'DEFERRED',
+        ],
+
+        'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
@@ -132,7 +114,6 @@ return [
         ],
 
     ],
-    
 
     /*
     |--------------------------------------------------------------------------

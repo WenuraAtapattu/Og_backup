@@ -123,8 +123,4 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
-    'providers' => [
-    // Other Service Providers
-    App\Providers\MongoDBServiceProvider::class,
-    ],
 ];
